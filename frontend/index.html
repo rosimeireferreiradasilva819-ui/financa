@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <title>Finança — MVP</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <h1>Finança (MVP)</h1>
+
+  <section>
+    <h2>Saúde da API</h2>
+    <button id="btn-health">Testar</button>
+    <pre id="out-health"></pre>
+  </section>
+
+  <script type="module">
+    document.getElementById("btn-health").addEventListener("click", async () => {
+      const r = await fetch("http://localhost:8000/health");
+      document.getElementById("out-health").textContent = JSON.stringify(await r.json(), null, 2);
+    });
+  </script>
+</body>
+</html>
